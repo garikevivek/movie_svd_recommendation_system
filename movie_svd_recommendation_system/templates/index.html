@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Transparent Movie Recommender</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f6f8fb; margin: 0; color: #1f2937; }
+    header { background: #0f4c81; color: white; padding: 28px 42px; }
+    main { max-width: 980px; margin: 28px auto; padding: 0 18px; }
+    .card { background: white; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.08); padding: 22px; margin-bottom: 22px; }
+    label { font-weight: 700; display:block; margin-top: 12px; }
+    input, select { padding: 10px; width: 100%; max-width: 320px; border:1px solid #cbd5e1; border-radius:8px; }
+    button { margin-top:18px; background:#0f4c81; color:#fff; border:0; border-radius:8px; padding:12px 18px; cursor:pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+    th, td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align:left; vertical-align:top; }
+    th { background:#eef6ff; }
+    .note { background:#fff7ed; border-left:5px solid #f97316; padding:12px; border-radius:8px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Transparent Movie Recommender</h1>
+  <p>SVD-based collaborative filtering with explanations, genre filtering, and a similar-movie mode.</p>
+</header>
+<main>
+  <section class="card">
+    <form method="post">
+      <label>Recommendation mode</label>
+      <select name="mode">
+        <option value="user">Recommend for existing user</option>
+        <option value="similar">Find similar movies</option>
+      </select>
+      <label>User ID (1 to 8)</label>
+      <input name="user_id" value="1">
+      <label>Optional genre filter</label>
+      <input name="genre" placeholder="Comedy, Drama, Thriller, etc.">
+      <label>Movie title for similar-movie search</label>
+      <input name="title" value="Toy Story">
+      <label>Number of results</label>
+      <input name="top_n" value="5">
+      <button type="submit">Generate Recommendations</button>
+    </form>
+  </section>
+  {% if message %}<div class="note">{{ message }}</div>{% endif %}
+  {% if recommendations %}
+  <section class="card"><h2>Personalized Recommendations</h2><table><tr><th>Movie</th><th>Genres</th><th>Predicted Rating</th><th>Match</th><th>Why</th></tr>{% for r in recommendations %}<tr><td>{{r.title}}</td><td>{{r.genres}}</td><td>{{r.predicted_rating}}</td><td>{{r.match}}</td><td>{{r.why}}</td></tr>{% endfor %}</table></section>
+  {% endif %}
+  {% if similar %}
+  <section class="card"><h2>Similar Movies</h2><table><tr><th>Movie</th><th>Genres</th><th>Similarity</th><th>Why</th></tr>{% for r in similar %}<tr><td>{{r.title}}</td><td>{{r.genres}}</td><td>{{r.similarity}}</td><td>{{r.why}}</td></tr>{% endfor %}</table></section>
+  {% endif %}
+</main>
+</body>
+</html>
